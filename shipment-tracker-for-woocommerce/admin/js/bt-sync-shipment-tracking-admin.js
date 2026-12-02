@@ -702,6 +702,7 @@
 						type: 'POST',
 						data: {
 							action: 'bt_sst_save_new_order_status',
+							security: (typeof bt_sync_shipment_track_data !== 'undefined' && bt_sync_shipment_track_data.settings_nonce ? bt_sync_shipment_track_data.settings_nonce : jQuery('#bt_sst_status_mapping_nonce').val()),
 							data: new_order_status_data,
 						},
 						success: function (response) {
@@ -740,6 +741,7 @@
 				type: 'POST',
 				data: {
 					action: 'bt_sst_remove_status_mapping',
+					security: (typeof bt_sync_shipment_track_data !== 'undefined' && bt_sync_shipment_track_data.settings_nonce ? bt_sync_shipment_track_data.settings_nonce : jQuery('#bt_sst_status_mapping_nonce').val()),
 					shipping_key: shipping_key,
 				},
 				success: function (response) {
@@ -771,6 +773,7 @@
 					type: 'POST',
 					data: {
 						action: 'bt_sst_update_status_mapping',
+						security: (typeof bt_sync_shipment_track_data !== 'undefined' && bt_sync_shipment_track_data.settings_nonce ? bt_sync_shipment_track_data.settings_nonce : jQuery('#bt_sst_status_mapping_nonce').val()),
 						shipping_data: shippingData,
 					},
 					success: function (response) {

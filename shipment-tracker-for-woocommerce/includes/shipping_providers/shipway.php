@@ -303,7 +303,7 @@ class Bt_Sync_Shipment_Tracking_Shipway {
                 if (empty($parsed_awb) && !empty($awb)) {
                     $parsed_awb = sanitize_text_field($awb);
                 }
-                $obj->awb = $parsed_awb;
+                $obj->awb = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($parsed_awb);
                 
                 $status = $details['shipment_status'] ?? 'unknown';
                 $obj->current_status = Bt_Sync_Shipment_Tracking_Shipment_Model::convert_string_to_slug(sanitize_text_field($status));
@@ -361,7 +361,7 @@ class Bt_Sync_Shipment_Tracking_Shipway {
                 $order_ids[] = $data['api_input']['extra_fields']['ReferenceNo'];
             }
 
-            $awb_number = $data['awbno'] ?? $data['awb'] ?? $data['awb_number'] ?? $data['tracking_number'] ?? $data['api_input']['awbno'] ?? $data['api_input']['awb'] ?? '';
+            $awb_number = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($data['awbno'] ?? $data['awb'] ?? $data['awb_number'] ?? $data['tracking_number'] ?? $data['api_input']['awbno'] ?? $data['api_input']['awb'] ?? '');
             if (!empty($awb_number)){
                 if (!empty($awb_order_ids = Bt_Sync_Shipment_Tracking_Shipment_Model::get_orders_by_awb_number($awb_number))){
                     foreach ($awb_order_ids as $awb_order_id) {
@@ -435,7 +435,7 @@ class Bt_Sync_Shipment_Tracking_Shipway {
         if (empty($awb) && $existing instanceof Bt_Sync_Shipment_Tracking_Shipment_Model && !empty($existing->awb)) {
             $awb = $existing->awb;
         }
-        $obj->awb = $awb;
+        $obj->awb = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($awb);
 
         $carrier = '';
         if (!empty($data['courier_name'])) {

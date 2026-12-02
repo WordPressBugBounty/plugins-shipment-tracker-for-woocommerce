@@ -150,6 +150,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     // echo "<pre>"; print_r($wc_order_statuses); 
     // echo "<pre>"; print_r($saved_statuses_keys_values); die;
     ?>
+<input type="hidden" id="bt_sst_status_mapping_nonce" value="<?php echo esc_attr(wp_create_nonce('bt_sst_settings_nonce')); ?>">
 <table class="bt_sst_status_mapping_table">
     <thead>
         <tr>

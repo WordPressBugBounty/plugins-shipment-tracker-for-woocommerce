@@ -44,11 +44,66 @@ class Bt_Sync_Shipment_Tracking_Shipment_Model{
 		   
     }
 
+    public static function sanitize_awb($awb) {
+        if (empty($awb)) {
+            return '';
+        }
+        $awb = sanitize_text_field($awb);
+        // Allow only alphanumeric characters and standard tracking separators (- _ / . # space)
+        $awb = preg_replace('/[^A-Za-z0-9_\-\/\#\.\s]/', '', $awb);
+        return trim($awb);
+    }
+
     public static function save_tracking($order_id,$shipment_obj) {
 
         if(empty($shipment_obj)){
             return;
         }
+
+        // Sanitize all model fields prior to saving (Defense-in-Depth)
+        if (isset($shipment_obj->awb)) {
+            $shipment_obj->awb = self::sanitize_awb($shipment_obj->awb);
+        }
+        if (isset($shipment_obj->courier_name)) {
+            $shipment_obj->courier_name = sanitize_text_field($shipment_obj->courier_name);
+        }
+        if (isset($shipment_obj->current_status)) {
+            $shipment_obj->current_status = sanitize_text_field($shipment_obj->current_status);
+        }
+        if (isset($shipment_obj->shipping_provider)) {
+            $shipment_obj->shipping_provider = sanitize_key($shipment_obj->shipping_provider);
+        }
+        if (isset($shipment_obj->etd)) {
+            $shipment_obj->etd = sanitize_text_field($shipment_obj->etd);
+        }
+        if (isset($shipment_obj->delivery_date)) {
+            $shipment_obj->delivery_date = sanitize_text_field($shipment_obj->delivery_date);
+        }
+        if (isset($shipment_obj->current_address)) {
+            $shipment_obj->current_address = sanitize_text_field($shipment_obj->current_address);
+        }
+        if (isset($shipment_obj->current_country)) {
+            $shipment_obj->current_country = sanitize_text_field($shipment_obj->current_country);
+        }
+        if (isset($shipment_obj->current_pincode)) {
+            $shipment_obj->current_pincode = sanitize_text_field($shipment_obj->current_pincode);
+        }
+        if (!empty($shipment_obj->tracking_url)) {
+            $shipment_obj->tracking_url = esc_url_raw($shipment_obj->tracking_url);
+        }
+        if (isset($shipment_obj->scans) && is_array($shipment_obj->scans)) {
+            foreach ($shipment_obj->scans as &$scan) {
+                if (is_array($scan)) {
+                    foreach ($scan as $k => $v) {
+                        if (is_string($v)) {
+                            $scan[$k] = sanitize_text_field($v);
+                        }
+                    }
+                }
+            }
+            unset($scan);
+        }
+
         //important to add as wc_email classes are not available before this call.
         $mailer = WC()->mailer();
         $bt_shipment_tracking_old = Bt_Sync_Shipment_Tracking_Shipment_Model::get_tracking_by_order_id($order_id);

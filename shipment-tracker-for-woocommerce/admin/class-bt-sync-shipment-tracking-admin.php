@@ -2192,7 +2192,27 @@ class Bt_Sync_Shipment_Tracking_Admin
 	function bt_quickengage_messaging_api($order_id, $shipment_obj, $shipment_obj_old)
 	{
 		$order = wc_get_order($order_id);
+		if (!$order) {
+			return;
+		}
 		try {
+			if (empty($shipment_obj) && !empty($order_id)) {
+				$existing_tracking = Bt_Sync_Shipment_Tracking_Shipment_Model::get_tracking_by_order_id($order_id);
+				if (!empty($existing_tracking) && !empty($existing_tracking->awb)) {
+					$shipment_obj = $existing_tracking;
+				}
+			}
+
+			if ($shipment_obj instanceof Bt_Sync_Shipment_Tracking_Shipment_Model) {
+				if (empty($shipment_obj->tracking_url)) {
+					$shipment_obj->tracking_url = $shipment_obj->get_tracking_link();
+				}
+			}
+
+			$tracking_link = ($shipment_obj instanceof Bt_Sync_Shipment_Tracking_Shipment_Model) ? $shipment_obj->get_tracking_link() : (!empty($shipment_obj->tracking_url) ? $shipment_obj->tracking_url : '');
+			$tracking_number = !empty($shipment_obj->awb) ? $shipment_obj->awb : '';
+			$tracking_provider = !empty($shipment_obj->courier_name) ? $shipment_obj->courier_name : (!empty($shipment_obj->shipping_provider) ? ucfirst($shipment_obj->shipping_provider) : '');
+
 			$blog_title = get_bloginfo('name');
 			$site_url = get_site_url();
 			$bt_sst_sms_review_url = carbon_get_theme_option('bt_sst_sms_review_url');
@@ -2206,6 +2226,13 @@ class Bt_Sync_Shipment_Tracking_Admin
 				"store_name" => $blog_title,
 				"store_url" => $site_url,
 				"review_url" => $bt_sst_sms_review_url,
+				"tracking_link" => $tracking_link,
+				"tracking_url" => $tracking_link,
+				"tracking_number" => $tracking_number,
+				"tracking_provider" => $tracking_provider,
+				"provider" => $tracking_provider,
+				"courier_name" => $tracking_provider,
+				"awb" => $tracking_number,
 			);
 			$event_name = $this->getEventId($body);
 

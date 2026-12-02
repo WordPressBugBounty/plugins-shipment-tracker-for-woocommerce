@@ -37,7 +37,7 @@ class Bt_Sync_Shipment_Tracking_Manual {
         $obj->shipping_provider = "manual";
         $obj->order_id = $order_id;
         
-        $obj->awb = sanitize_text_field($data["awb_number"]);
+        $obj->awb = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($data["awb_number"]);
         if ($obj->awb == '') {
             $awb_n = carbon_get_theme_option("bt_sst_manual_awb_number");
             $obj->awb = str_ireplace('#order_id#', $order_id, $awb_n);

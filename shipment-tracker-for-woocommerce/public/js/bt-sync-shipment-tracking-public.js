@@ -241,31 +241,40 @@
       success: function (response) {
         if (response != null && response.status != null) {
           if (response.status == true) {
-            $("#_bt_shipping_tracking_table tbody").html(""); //hide before insert new
+            var $tbody = $("#_bt_shipping_tracking_table tbody");
+            $tbody.empty();
 
-            var responseTable = "<tr>";
-            responseTable += "<td>" + _bt_track_order_id + "</td>";
-            responseTable += "<td>" + response.data.order_status + "</td>";
-            if (response.has_tracking) {
+            var $tr = $("<tr></tr>");
+            $tr.append($("<td></td>").text(_bt_track_order_id));
+            $tr.append($("<td></td>").text(response.data && response.data.order_status ? response.data.order_status : ''));
+
+            if (response.has_tracking && response.data && response.data.obj) {
               var response_obj = response.data.obj;
-              responseTable +=
-                "<td>" +
-                response_obj.awb +
-                '<br/><small><a target="_blank" href="' +
-                response.data.tracking_link +
-                '">Track</a></small>' +
-                "</td>";
-              responseTable += "<td>" + response_obj.current_status + "</td>";
-              responseTable += "<td>" + response_obj.courier_name + "</td>";
-              responseTable += "<td>" + response_obj.etd + "</td>";
+              var $awbTd = $("<td></td>").text(response_obj.awb || '');
+
+              if (response.data.tracking_link) {
+                var rawLink = String(response.data.tracking_link).trim();
+                if (/^(https?:|\/|#)/i.test(rawLink)) {
+                  var $trackLink = $("<a></a>")
+                    .attr("target", "_blank")
+                    .attr("rel", "noopener noreferrer")
+                    .attr("href", rawLink)
+                    .text("Track");
+                  $awbTd.append("<br/>", $("<small></small>").append($trackLink));
+                }
+              }
+
+              $tr.append($awbTd);
+              $tr.append($("<td></td>").text(response_obj.current_status || ''));
+              $tr.append($("<td></td>").text(response_obj.courier_name || ''));
+              $tr.append($("<td></td>").text(response_obj.etd || ''));
             } else {
-              responseTable +=
-                '<td colspan="4" style="text-align: center"><strong>' +
-                response.message +
-                "</strong></td>";
+              var $msgTd = $('<td colspan="4" style="text-align: center"></td>');
+              $msgTd.append($("<strong></strong>").text(response.message || ''));
+              $tr.append($msgTd);
             }
-            responseTable += "</tr>";
-            $("#_bt_shipping_tracking_table tbody").append(responseTable);
+
+            $tbody.append($tr);
             $("#_bt_shipping_tracking_table").show();
           } else {
             alert(response.message);

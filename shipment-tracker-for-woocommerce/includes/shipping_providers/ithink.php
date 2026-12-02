@@ -332,7 +332,7 @@ class Bt_Sync_Shipment_Tracking_Ithink {
         $obj->courier_name = $data['logistic'];
         
         if (sizeof($data) > 0) {
-            $obj->awb = $data['awb_no'];
+            $obj->awb = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($data['awb_no'] ?? '');
             $obj->current_status = Bt_Sync_Shipment_Tracking_Shipment_Model::convert_string_to_slug($data['current_status']);
             $obj->etd = $data['expected_delivery_date'];
             $obj->scans = $data['scan_details'];

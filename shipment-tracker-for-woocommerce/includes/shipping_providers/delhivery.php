@@ -104,7 +104,7 @@ class Bt_Sync_Shipment_Tracking_Delhivery {
         
         if (sizeof($data) > 0) {
             $shipment = $data[0]['Shipment'];
-            $obj->awb = $shipment['AWB'];
+            $obj->awb = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($shipment['AWB'] ?? '');
             $obj->current_status = Bt_Sync_Shipment_Tracking_Shipment_Model::convert_string_to_slug($shipment['Status']['Status']);
             $obj->etd = $shipment['ExpectedDeliveryDate'];
             $obj->scans = $shipment['Scans'];
@@ -134,7 +134,7 @@ class Bt_Sync_Shipment_Tracking_Delhivery {
             $shipment = $data;
 
             $obj->awb = ! empty( $shipment['AWB'] )
-                ? $shipment['AWB']
+                ? Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb( $shipment['AWB'] )
                 : '';
 
             $obj->current_status = ! empty( $shipment['Status']['Status'] )
@@ -613,7 +613,7 @@ class Bt_Sync_Shipment_Tracking_Delhivery {
         }
 
         if ( ! empty( $shipment['AWB'] ) ) {
-            $awb_number = $shipment['AWB'];
+            $awb_number = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb( $shipment['AWB'] );
 
             $awb_order_ids = Bt_Sync_Shipment_Tracking_Shipment_Model::get_orders_by_awb_number( $awb_number );
 

@@ -1270,7 +1270,7 @@ class Bt_Sync_Shipment_Tracking {
 						->set_html(
 							sprintf( '
 								<p><b>Shiprocket Webhook URL: [<a target="_blank" href="https://app.shiprocket.in/shipment-webhook">Configure Webhook Here</a>] </b></p>
-								<p>'.get_site_url(null,'/wp-json/'. $random_rest_route.'/'.$random_rest_route) . '<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
+								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-shiprocket/v1.0.0/webhook_receiver?secret_token=' . esc_attr(Bt_Sync_Shipment_Tracking_Rest::get_provider_webhook_secret('shiprocket'))).'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
 								<p>Last Webhook Called On: '.$shiprocket_webhook_time.'</p>
 							'),
 						),
@@ -1553,7 +1553,7 @@ class Bt_Sync_Shipment_Tracking {
                         ->set_html(
                             sprintf( '
                                     <b>Nimbuspost Webhook URL: [<a target="_blank" href="https://ship.nimbuspost.com/webhook">Configure Webhook Here</a>] </b> 
-									<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-nimbuspost/v1.0.0/webhook_receiver').'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
+									<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-nimbuspost/v1.0.0/webhook_receiver?secret_token=' . esc_attr(Bt_Sync_Shipment_Tracking_Rest::get_provider_webhook_secret('nimbuspost'))).'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
 									<p>Last Webhook Called On: '.$nimbuspost_webhook_time.'</p>
                                 ')
                         ),
@@ -1590,7 +1590,7 @@ class Bt_Sync_Shipment_Tracking {
                         ->set_html(
                             sprintf( '
                                     <b>Nimbuspost Webhook URL: [<a target="_blank" href="https://ship.nimbuspost.com/webhook">Configure Webhook Here</a>] </b> 
-									<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-nimbuspost-new/v1.0.0/webhook_receiver').'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
+									<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-nimbuspost-new/v1.0.0/webhook_receiver?secret_token=' . esc_attr(Bt_Sync_Shipment_Tracking_Rest::get_provider_webhook_secret('nimbuspost_new'))).'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
 									<p>Last Webhook Called On: '.$nimbuspost_new_webhook_time.'</p>
                                 ')
                         ),
@@ -1743,7 +1743,7 @@ class Bt_Sync_Shipment_Tracking {
 					->set_html(
 						sprintf( '
 								<b>Xpressbees Webhook URL: [<a target="_blank" href="https://shipment.xpressbees.com/webhook">Configure Webhook Here</a>] </b> 
-								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-xpressbees/v1.0.0/webhook_receiver').'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
+								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-xpressbees/v1.0.0/webhook_receiver?secret_token=' . esc_attr(Bt_Sync_Shipment_Tracking_Rest::get_provider_webhook_secret('xpressbees'))).'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
 								<p>Last Webhook Called On: '.$xpressbees_webhook_time.'</p>
 							')
 					),
@@ -1766,7 +1766,7 @@ class Bt_Sync_Shipment_Tracking {
 					->set_html(
 						sprintf( '
 								<b>Shipmozo Webhook URL: [<a target="_blank" href="https://panel.shipmozo.com/settings/shipping-notification">Configure Webhook Here</a>] </b> 
-								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-shipmozo/v1.0.0/webhook_receiver').'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
+								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-shipmozo/v1.0.0/webhook_receiver?secret_token=' . esc_attr(Bt_Sync_Shipment_Tracking_Rest::get_provider_webhook_secret('shipmozo'))).'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
 								<p>Last Webhook Called On: '.$shipmozo_webhook_time.'</p>
 							')
 					),
@@ -1844,7 +1844,7 @@ class Bt_Sync_Shipment_Tracking {
 						->set_html(
 							sprintf( '
 								<p><b>Delhivery Webhook URL: [<a target="_blank" href="https://one.delhivery.com/developer-portal/document/b2c/detail/webhook_functionality">Configure Webhook Here</a>] </b></p>
-								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-delhivery/v1.0.0/webhook_receiver') . '<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
+								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-delhivery/v1.0.0/webhook_receiver?secret_token=' . esc_attr(Bt_Sync_Shipment_Tracking_Rest::get_provider_webhook_secret('delhivery'))) . '<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
 								<p>Last Webhook Called On: '.$delhivery_webhook_time.'</p>
 							'),
 						),
@@ -1922,7 +1922,7 @@ class Bt_Sync_Shipment_Tracking {
 					->set_html(
 						sprintf( '
 								<b>Ekart Webhook URL: [<a target="_blank" href="https://app.elite.ekartlogistics.in/settings/api/webhooks">Configure Webhook Here</a>] </b> 
-								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-ekart/v1.0.0/webhook_receiver').'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
+								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-ekart/v1.0.0/webhook_receiver?secret_token=' . esc_attr(Bt_Sync_Shipment_Tracking_Rest::get_provider_webhook_secret('ekart'))).'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
 								<p>Last Webhook Called On: '.$ekart_webhook_time.'</p>
 							')
 					),
@@ -2014,7 +2014,7 @@ class Bt_Sync_Shipment_Tracking {
 					->set_html(
 						sprintf( '
 								<b>Courier Karo Webhook URL: [<a target="_blank" href="https://courierkaro.com">Configure Webhook Here</a>] </b> 
-								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-courierkaro/v1.0.0/webhook_receiver').'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
+								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-courierkaro/v1.0.0/webhook_receiver?secret_token=' . esc_attr(Bt_Sync_Shipment_Tracking_Rest::get_provider_webhook_secret('courierkaro'))).'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
 								<p>Last Webhook Called On: '.$courierkaro_webhook_time.'</p>
 							')
 					),
@@ -2074,7 +2074,7 @@ class Bt_Sync_Shipment_Tracking {
 					->set_html(
 						sprintf( '
 								<b>Proship Webhook URL: [<a target="_blank" href="https://www.proship.in/view-webhook">Configure Webhook Here</a>] </b> 
-								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-proship/v1.0.0/webhook_receiver').'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
+								<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-proship/v1.0.0/webhook_receiver?secret_token=' . esc_attr(Bt_Sync_Shipment_Tracking_Rest::get_provider_webhook_secret('proship'))).'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
 								<p>Last Webhook Called On: '.$proship_webhook_time.'</p>
 							')
 					),
@@ -2164,7 +2164,7 @@ class Bt_Sync_Shipment_Tracking {
 						->set_html(
 							sprintf( '
 									<b>Shipway Webhook URL: (Login to Shipway &rarr; Navigate to Track &rarr; Click on Tracking Webhooks &rarr; Add the URL) </b> 
-									<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-shipway/v1.0.0/webhook_receiver').'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
+									<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-shipway/v1.0.0/webhook_receiver?secret_token=' . esc_attr(Bt_Sync_Shipment_Tracking_Rest::get_provider_webhook_secret('shipway'))).'<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
 									<p>Last Webhook Called On: '.$shipway_webhook_time.'</p>
 								')
 						),
@@ -2220,7 +2220,7 @@ class Bt_Sync_Shipment_Tracking {
                         ->set_html(
                             sprintf( '
 									<div class="block">
-                                    <b>Rest API to update tracking data: <p>POST: '.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-manual/v1.0.0/webhook_receiver').'</p>
+                                    <b>Rest API to update tracking data: <p>POST: '.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-manual/v1.0.0/webhook_receiver?secret_token=' . esc_attr(Bt_Sync_Shipment_Tracking_Rest::get_provider_webhook_secret('manual'))).'</p>
 									Parameters:
 									<div class="content">
 									<ol>
@@ -2492,7 +2492,7 @@ class Bt_Sync_Shipment_Tracking {
 					->set_html(
 						sprintf( '
 							<p><b>Ship24 Webhook URL: [<a target="_blank" href="https://dashboard.ship24.com/integrations/webhook">Configure Webhook Here</a>] </b></p>
-							<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-ship24/v1.0.0/webhook_receiver') . '<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
+							<p>'.get_site_url(null, '/wp-json/bt-sync-shipment-tracking-ship24/v1.0.0/webhook_receiver?secret_token=' . esc_attr(Bt_Sync_Shipment_Tracking_Rest::get_provider_webhook_secret('ship24'))) . '<a href="#" class="bt_sst_copy_link" > Copy Link</a> </p>
 							<p>Last Webhook Called On: '.$ship24_webhook_time.'</p>
 						'),
 					),

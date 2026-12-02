@@ -33,7 +33,7 @@ class Bt_Sync_Shipment_Tracking_Xpressbees {
                 //xpressbees order number is same as woo order id
                 $order_ids[]=$request["order_number"];
             }else if(isset($request["awb_number"])){
-                $awb = $request["awb_number"];
+                $awb = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($request["awb_number"]);
                 //get orders matching awb and provider= xpressbees from db
                 $order_ids = Bt_Sync_Shipment_Tracking_Shipment_Model::get_orders_by_awb_number($awb);
                 
@@ -117,7 +117,7 @@ class Bt_Sync_Shipment_Tracking_Xpressbees {
         //from webhook receiver
         $obj->shipping_provider = "xpressbees";
         $obj->order_id = $order_id;
-        $obj->awb = sanitize_text_field($data["awb_number"]);
+        $obj->awb = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($data["awb_number"]);
         $obj->courier_name = "Xpressbees";
         $obj->etd =  $data['edd_old'];
 

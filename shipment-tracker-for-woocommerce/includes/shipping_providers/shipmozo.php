@@ -62,7 +62,7 @@ class Bt_Sync_Shipment_Tracking_Shipmozo {
                 $shipmozo_order_id = $request["order_id"];
             }
             if(isset($request["awb-number"]) && !empty($request["awb_number"])){
-                $awb_number = $request["awb_number"];
+                $awb_number = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($request["awb_number"]);
                 if(!empty($awb_order_ids = Bt_Sync_Shipment_Tracking_Shipment_Model::get_orders_by_awb_number($awb_number))){
                     foreach ($awb_order_ids as $awb_order_id) {
                         if(!in_array($awb_order_id,$order_ids)){
@@ -110,7 +110,7 @@ class Bt_Sync_Shipment_Tracking_Shipmozo {
         //from webhook receiver
         $obj->order_id = $order_id;
         $obj->shipping_provider = 'shipmozo';
-        $obj->awb = sanitize_text_field($data["awb_number"]);
+        $obj->awb = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($data["awb_number"]);
         if(isset($data["carrier"])){
             $obj->courier_name = sanitize_text_field($data["carrier"]);
         }

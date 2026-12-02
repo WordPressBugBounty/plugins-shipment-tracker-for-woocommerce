@@ -3711,6 +3711,7 @@ class Bt_Sync_Shipment_Tracking_Public
 		if (!empty($args_order_id)) {
 			//order id is set in shortcode's argument, just show the tracking
 			$bt_track_order_id = $args_order_id;
+			if (class_exists(\Automattic\WooCommerce\Caches\OrderCache::class)) { wc_get_container()->get(\Automattic\WooCommerce\Caches\OrderCache::class)->remove($bt_track_order_id); } //clear stale object cache so latest tracking is shown
 			$the_order = wc_get_order($bt_track_order_id);
 			$last_four_digit = false;
 			if ($the_order) {
@@ -3742,6 +3743,7 @@ class Bt_Sync_Shipment_Tracking_Public
 				$nonce = sanitize_text_field($_POST["bt_tracking_form_nonce"]);
 				if (wp_verify_nonce($nonce, 'bt_shipping_tracking_form_2')) {
 
+					if (class_exists(\Automattic\WooCommerce\Caches\OrderCache::class)) { wc_get_container()->get(\Automattic\WooCommerce\Caches\OrderCache::class)->remove($bt_track_order_id); } //clear stale object cache so latest tracking is shown
 					$the_order = wc_get_order($bt_track_order_id);
 
 					$last_four_digit = carbon_get_theme_option('bt_sst_valid_phone_no');
@@ -3765,7 +3767,7 @@ class Bt_Sync_Shipment_Tracking_Public
 					}
 
 					if ($the_order) {
-						$tracking = bt_get_shipping_tracking($bt_track_order_id);
+						$tracking = bt_get_shipping_tracking($the_order->get_id());
 					} else {
 						$message = "You have entered a wrong Order Id or AWB No, please try again";
 					}
@@ -3832,7 +3834,7 @@ class Bt_Sync_Shipment_Tracking_Public
 		}
 		//get tracking url of the order 
 
-		return $result;
+		return esc_url($result);
 
 	}
 
@@ -3861,7 +3863,7 @@ class Bt_Sync_Shipment_Tracking_Public
 		}
 		//get tracking url of the order 
 
-		return $result;
+		return esc_html($result);
 
 	}
 
@@ -3889,7 +3891,7 @@ class Bt_Sync_Shipment_Tracking_Public
 		}
 		//get tracking url of the order 
 
-		return $result;
+		return esc_html($result);
 
 	}
 
@@ -3917,7 +3919,7 @@ class Bt_Sync_Shipment_Tracking_Public
 		}
 		//get tracking url of the order 
 
-		return $result;
+		return esc_html($result);
 
 	}
 
@@ -3945,7 +3947,7 @@ class Bt_Sync_Shipment_Tracking_Public
 		}
 		//get tracking url of the order 
 
-		return $result;
+		return esc_html($result);
 
 	}
 

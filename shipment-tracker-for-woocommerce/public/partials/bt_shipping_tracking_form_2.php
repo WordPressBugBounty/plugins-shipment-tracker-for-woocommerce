@@ -45,7 +45,7 @@ if(empty($bt_sst_review_subheading_text)){
       
         } else if ($the_order==false && !empty($bt_track_order_id))
         {
-            echo "<p style='text-align: center;'>". $message ."</p>";
+            echo "<p style='text-align: center;'>". esc_html($message) ."</p>";
         } 
         else if (isset($the_order) && $the_order instanceof WC_Order)
         {

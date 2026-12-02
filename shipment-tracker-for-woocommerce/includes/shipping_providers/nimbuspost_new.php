@@ -52,7 +52,7 @@ class Bt_Sync_Shipment_Tracking_Nimbuspost_New {
                 //Nimbuspost order number is same as woo order id
                 $order_ids[]=$request["order_number"];
             }else if(isset($request["awb_number"])){
-                $awb = $request["awb_number"];
+                $awb = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($request["awb_number"]);
                 //get orders matching awb and provider= Nimbuspost from db
                 $order_ids = Bt_Sync_Shipment_Tracking_Shipment_Model::get_orders_by_awb_number($awb);
                 
@@ -130,7 +130,7 @@ class Bt_Sync_Shipment_Tracking_Nimbuspost_New {
         //from webhook receiver
         $obj->shipping_provider = "nimbuspost_new";
         $obj->order_id = $order_id;
-        $obj->awb = sanitize_text_field($data["awb_number"]);
+        $obj->awb = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($data["awb_number"]);
         $obj->courier_name = sanitize_text_field($data["courier_name"]);
         $obj->etd =  sanitize_text_field($data["edd"]);
 

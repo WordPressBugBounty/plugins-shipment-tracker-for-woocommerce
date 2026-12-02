@@ -290,7 +290,7 @@ class Bt_Sync_Shipment_Tracking_Proship {
             $details = $data['waybillDetails'][0];
 
             $obj->courier_name   = $details['courierPartner'] ?? '';
-            $obj->awb            = $details['waybill'] ?? $awb;
+            $obj->awb            = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($details['waybill'] ?? $awb);
             $obj->current_status = Bt_Sync_Shipment_Tracking_Shipment_Model::convert_string_to_slug(
                 $details['currentStatus'] ?? ''
             );
@@ -303,7 +303,7 @@ class Bt_Sync_Shipment_Tracking_Proship {
 
         }
         else {
-            $obj->awb = $awb;
+            $obj->awb = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($awb);
             $obj->current_status = '';
             $obj->scans = [];
         }
@@ -380,7 +380,7 @@ class Bt_Sync_Shipment_Tracking_Proship {
         $order_ids = [];
 
         if ( ! empty( $shipment['waybill'] ) ) {
-            $awb_number = $shipment['waybill'];
+            $awb_number = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb( $shipment['waybill'] );
 
             $awb_order_ids = Bt_Sync_Shipment_Tracking_Shipment_Model::get_orders_by_awb_number( $awb_number );
 
@@ -445,7 +445,7 @@ class Bt_Sync_Shipment_Tracking_Proship {
             $shipment = $data;
 
             $obj->awb = ! empty( $shipment['waybill'] )
-                ? $shipment['waybill']
+                ? Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb( $shipment['waybill'] )
                 : '';
 
             $obj->current_status = ! empty( $shipment['orderStatusDescription'] )

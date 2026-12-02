@@ -367,7 +367,8 @@ class Bt_Sync_Shipment_Tracking_Ekart
         if (!empty($data)) {
             $track = $data['track'];
 
-            $obj->awb = $data['wbn'] ?? '';
+            $wbn = $data['wbn'] ?? ($data['body']['wbn'] ?? '');
+            $obj->awb = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($wbn);
             $obj->current_status = Bt_Sync_Shipment_Tracking_Shipment_Model::convert_string_to_slug($track['status'] ?? '');
             $obj->etd = "";
             $obj->scans = $track['details'] ?? [];
@@ -567,7 +568,7 @@ class Bt_Sync_Shipment_Tracking_Ekart
                 $order_ids[]=$request["body"]["id"];
             }
             if(isset($request["body"]["wbn"]) && !empty($request["body"]["wbn"])){
-                $awb_number = $request["body"]["wbn"];
+                $awb_number = Bt_Sync_Shipment_Tracking_Shipment_Model::sanitize_awb($request["body"]["wbn"]);
                 if(!empty($awb_order_ids = Bt_Sync_Shipment_Tracking_Shipment_Model::get_orders_by_awb_number($awb_number))){
                     foreach ($awb_order_ids as $awb_order_id) {
                         if(!in_array($awb_order_id,$order_ids)){
