@@ -108,9 +108,13 @@ class Bt_Sync_Shipment_Tracking_Shipment_Model{
         $mailer = WC()->mailer();
         $bt_shipment_tracking_old = Bt_Sync_Shipment_Tracking_Shipment_Model::get_tracking_by_order_id($order_id);
 
-        Bt_Sync_Shipment_Tracking::bt_sst_update_order_meta($order_id, '_bt_shipment_tracking', $shipment_obj);
-        Bt_Sync_Shipment_Tracking::bt_sst_update_order_meta($order_id, '_bt_shipping_provider', $shipment_obj->shipping_provider );
-        Bt_Sync_Shipment_Tracking::bt_sst_update_order_meta($order_id, '_bt_shipping_awb', $shipment_obj->awb  );
+        $order = wc_get_order( $order_id );
+        if ( $order ) {
+            $order->update_meta_data( '_bt_shipment_tracking', $shipment_obj );
+            $order->update_meta_data( '_bt_shipping_provider', $shipment_obj->shipping_provider );
+            $order->update_meta_data( '_bt_shipping_awb', $shipment_obj->awb );
+            $order->save();
+        }
         do_action( 'bt_shipment_status_changed',$order_id,$shipment_obj,$bt_shipment_tracking_old);      
     }
 

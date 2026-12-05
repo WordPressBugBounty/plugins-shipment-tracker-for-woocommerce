@@ -387,11 +387,9 @@ class Bt_Sync_Shipment_Tracking {
 
 		//xpressbees webhook & apis
         $this->loader->add_action( 'rest_api_init', $rest, 'rest_xpressbees_webhook');
-        $this->loader->add_action( 'init', $rest, 'generate_random_webhook_secret_key');
 		//xpressbees webhook & apis
 
         $this->loader->add_action( 'rest_api_init', $rest, 'rest_ship24_webhook');
-        $this->loader->add_action( 'init', $rest, 'generate_random_webhook_secret_key');
 
         $this->loader->add_action( 'rest_api_init', $rest, 'rest_ekart_webhook');
         $this->loader->add_action( 'rest_api_init', $rest, 'rest_delhivery_webhook');
@@ -2240,7 +2238,7 @@ class Bt_Sync_Shipment_Tracking {
                     Field::make( 'text', 'bt_sst_manual_webhook_secretkey', __( 'API Key' ) )
                         ->set_attribute( 'readOnly', true ),
 					Field::make('select', 'bt_sst_manual_courier_name', __('Default Courier Name'))
-						->add_options( BT_SST_MANUAL_DEFAULT_COURIER_NAME )
+						->add_options( 'bt_sst_get_manual_default_courier_names' )
 						->set_help_text(__('<div>Please select a courier name.</div>
 						<a id="bt_sst_add_coriures" href="#" ">Add More couriers</a>  
 						'.$add_corier_popup_html)),

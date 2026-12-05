@@ -3,9 +3,9 @@ Contributors: amitmital
 Donate link: https://pmny.in/6JB4CzvwowVL
 Tags: shipment tracking, order tracking, shiprocket, delhivery, tracking page
 Requires at least: 4.6
-Tested up to: 6.7
-Stable tag: 1.5.8
-Requires PHP: 5.6
+Tested up to: 7.1
+Stable tag: 1.6.0
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -790,6 +790,11 @@ The tracking page adheres to strict privacy standards to ensure the security of 
 
 
 == Changelog ==
+= 1.6.0 - 2026.12.05 =
+1. Performance: Eliminated redundant webhook secret option writes on every `init` request and removed duplicate `init` hooks.
+2. Performance: Batched order tracking meta updates into a single `WC_Order::save()` call instead of three separate loads/saves.
+3. Performance: Lazy-loaded the manual courier JSON list so it is only parsed when rendering/validating the settings field.
+4. Compatibility: Tested with WordPress 7.1.5, WooCommerce 11.3.1 (HPOS enabled), and PHP 8.3.37; updated minimum PHP requirement to 7.4.
 = 1.5.8 - 2026.11.28 =
 1. Added tracking link, tracking number, courier provider, and AWB variables to SMS and WhatsApp notifications for in-transit shipment updates.
 2. Improved WooCommerce order status mapping with shipment statuses and added secure status-mapping request handling.

@@ -138,16 +138,17 @@ class Bt_Sync_Shipment_Tracking_Rest {
 
         foreach ( $provider_secret_keys as $secret_key ) {
             $key_val = get_option( $secret_key );
-            if ( empty( $key_val ) && function_exists( 'carbon_get_theme_option' ) ) {
-                $key_val = carbon_get_theme_option( $secret_key );
-            }
             if ( empty( $key_val ) ) {
                 $key_val = get_option( '_' . $secret_key );
             }
-            if ( empty( $key_val ) ) {
-                $key_val = $this->getRandomBytes();
+            if ( empty( $key_val ) && function_exists( 'carbon_get_theme_option' ) ) {
+                $key_val = carbon_get_theme_option( $secret_key );
+            }
+            if ( ! empty( $key_val ) ) {
+                continue;
             }
 
+            $key_val = $this->getRandomBytes();
             if ( function_exists( 'carbon_set_theme_option' ) ) {
                 carbon_set_theme_option( $secret_key, $key_val );
             }
@@ -163,12 +164,18 @@ class Bt_Sync_Shipment_Tracking_Rest {
             update_option('bt-sync-shipment-tracking-random-manual-secret-key',$random_rest_secret);
         }
 
-        //generate/set manual secret key
-        if ( function_exists( 'carbon_set_theme_option' ) ) {
-            carbon_set_theme_option( 'bt_sst_manual_webhook_secretkey', $random_rest_secret);
+        $existing = get_option( 'bt_sst_manual_webhook_secretkey' );
+        if ( empty( $existing ) ) {
+            $existing = get_option( '_bt_sst_manual_webhook_secretkey' );
         }
-        update_option( 'bt_sst_manual_webhook_secretkey', $random_rest_secret );
-        update_option( '_bt_sst_manual_webhook_secretkey', $random_rest_secret );
+        if ( empty( $existing ) ) {
+            //generate/set manual secret key only when missing
+            if ( function_exists( 'carbon_set_theme_option' ) ) {
+                carbon_set_theme_option( 'bt_sst_manual_webhook_secretkey', $random_rest_secret);
+            }
+            update_option( 'bt_sst_manual_webhook_secretkey', $random_rest_secret );
+            update_option( '_bt_sst_manual_webhook_secretkey', $random_rest_secret );
+        }
     }
 
     function getRandomBytes($length = 16)

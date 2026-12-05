@@ -16,7 +16,7 @@
  * Plugin Name:       Shipment Tracker for Woocommerce
  * Plugin URI:        https://shipment-tracker-for-woocommerce.bitss.tech/
  * Description:       Most comprehensive shipment tracking plugin that extends your woocommerce store with shipment related features. Keeps you & your customers informed about shipment movement.
- * Version:           1.5.8
+ * Version:           1.6.0
  * Author:            Bitss Techniques
  * Author URI:        https://shipment-tracker-for-woocommerce.bitss.tech
  * License:           GPL-2.0+
@@ -40,31 +40,51 @@ if ( ! defined( 'WPINC' ) ) {
  * Rename this for your plugin and update it as you release new versions.
  */
 
- $couriers = get_option('bt_sst_manual_coriures_names_array', array());
- $plugin_dir = plugin_dir_path(__FILE__); 
- $json_file = $plugin_dir . "admin/custom_coriures_list.json"; // Simplified path	
- if (file_exists($json_file)) {
-	 $json_data = file_get_contents($json_file);
- }
- $json_data = json_decode($json_data,true);
- if (is_array($couriers) && sizeof($couriers) > 0) {
-	 $combined_data = array_merge($json_data, $couriers);
- }else{
-	 $combined_data = $json_data;
- }
- $default_manual_coriure_name = [' '=>'Select Courier Company'];
- foreach($combined_data as $value){
-	$default_manual_coriure_name[$value['company_name']] = $value['company_name'];
- }
- foreach($combined_data as $value){
-	$default_manual_coriure_name[$value['company_name']] = $value['company_name'];
- }
+if ( ! function_exists( 'bt_sst_get_manual_default_courier_names' ) ) {
+	/**
+	 * Lazily load default + custom manual courier names for the settings dropdown.
+	 *
+	 * @return array
+	 */
+	function bt_sst_get_manual_default_courier_names() {
+		static $cached = null;
+		if ( null !== $cached ) {
+			return $cached;
+		}
+
+		$couriers    = get_option( 'bt_sst_manual_coriures_names_array', array() );
+		$json_file   = plugin_dir_path( __FILE__ ) . 'admin/custom_coriures_list.json';
+		$json_data   = array();
+		if ( file_exists( $json_file ) ) {
+			$raw     = file_get_contents( $json_file );
+			$decoded = json_decode( $raw, true );
+			if ( is_array( $decoded ) ) {
+				$json_data = $decoded;
+			}
+		}
+
+		if ( is_array( $couriers ) && ! empty( $couriers ) ) {
+			$combined_data = array_merge( $json_data, $couriers );
+		} else {
+			$combined_data = $json_data;
+		}
+
+		$default_manual_courier_name = array( ' ' => 'Select Courier Company' );
+		foreach ( $combined_data as $value ) {
+			if ( ! empty( $value['company_name'] ) ) {
+				$default_manual_courier_name[ $value['company_name'] ] = $value['company_name'];
+			}
+		}
+
+		$cached = $default_manual_courier_name;
+		return $cached;
+	}
+}
 
 define( 'Carbon_Fields\URL', trailingslashit( plugin_dir_url( __FILE__ ) ) . 'vendor/htmlburger/carbon-fields/' );//fix for Bitnami installations.
-define( 'BT_SYNC_SHIPMENT_TRACKING_VERSION', '1.5.8' );
+define( 'BT_SYNC_SHIPMENT_TRACKING_VERSION', '1.6.0' );
 define( 'BT_SHIPPING_PROVIDERS', array('delhivery' =>'Delhivery','nimbuspost' => 'Nimbuspost (Deprecated)','nimbuspost_new' => 'Nimbuspost','shipmozo'=>'Shipmozo','shiprocket' => 'Shiprocket', 'xpressbees' => 'Xpressbees', 'manual' =>'Custom Shipping', 'fship' => 'Fship','ekart' => 'Ekart','courierkaro' => 'Courier Karo','proship' => 'Proship', 'ithink' => 'iThink Logistic', 'shipway' => 'Shipway') );
 define( 'BT_SHIPPING_PROVIDERS_WITH_NONE', array('none' =>'none','delhivery' =>'Delhivery', 'nimbuspost' => 'Nimbuspost (OLD)','nimbuspost_new' => 'Nimbuspost(NEW)','shipmozo'=>'Shipmozo','shiprocket' => 'Shiprocket', 'xpressbees' => 'Xpressbees','manual' =>'Custom Shipping' , 'fship' => 'Fship','ekart' => 'Ekart','courierkaro' => 'Courier Karo','proship' => 'Proship','ithink' => 'iThink Logistic', 'shipway' => 'Shipway') );
-define( 'BT_SST_MANUAL_DEFAULT_COURIER_NAME', $default_manual_coriure_name);
 define( 'BT_SHIPPING_STATUS', array('pending-pickup' => 'Pending pickup', 'out-for-pickup' => 'Out for pickup', 'in-transit' =>'In Transit', 'out-for-delivery' => 'Out for delivery', 'delivered' => 'Delivered', 'canceled' =>'Canceled', 'rto-in-transit' =>'RTO in Transit', 'rto-delivered' =>'RTO Delivered') );
 define( 'BT_SYNC_SHIPMENT_TRACKING_PREMIUM_PURCHASE_URL', 'https://shipment-tracker-for-woocommerce.bitss.tech/pricing-plans/' );
 /**
